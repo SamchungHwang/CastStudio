@@ -1,0 +1,50 @@
+# people_policy.yaml — 화면에 나오는 사람에 관한 정책. policy-as-data.
+# ShortsStudio 는 "얼굴 없음"이 고정이었다. CastStudio 는 그것을 세 등급으로 나누고, 등급마다 조건을 건다.
+# 이 파일을 바꾸면 장면 프롬프트의 제약, 연장 요청의 글, 채점 문항, 조립 검토 항목이 함께 바뀐다.
+#
+# 상태: mode none 은 ShortsStudio 와 같은 결과를 낸다(시험으로 확인). fictional 과 consented 는
+#       프롬프트와 점검 항목까지만 연결했다. 실제 호출은 아직 하지 않았다. 모델의 필터가 통과시키는지는 확인하지 못했다.
+mode: none                 # none | fictional | consented
+modes:
+  none:
+    name_ko: 얼굴 없음
+    what_ko: "제품, 손, 질감만 나온다. 사람의 얼굴은 나오지 않는다."
+    constraint_en: "No human faces"
+    extend_en: "No people's faces."
+    check_en: "human faces"                  # 채점 문항 '넣지 않을 것'에 들어가는 말
+    requires: []
+  fictional:
+    name_ko: 가상 인물
+    what_ko: "AI 로 만든 가상의 성인 한 사람이 나온다. 실존 인물이 아니다."
+    constraint_en: "The only person on screen is the adult shown in the character reference images. Keep the same face, hair, age and outfit through the whole scene. No other people"
+    extend_en: "The same person continues, with the same face, hair and outfit. No other people."
+    check_en: "any person other than the referenced character"
+    requires: [character_reference, likeness_review]
+  consented:
+    name_ko: 동의한 실존 인물
+    what_ko: "출연에 동의한 실존 성인 한 사람이 나온다 (대표 본인, 계약한 모델)."
+    constraint_en: "The only person on screen is the adult shown in the character reference images. Keep the same face, hair, age and outfit through the whole scene. No other people"
+    extend_en: "The same person continues, with the same face, hair and outfit. No other people."
+    check_en: "any person other than the referenced character"
+    requires: [character_reference, consent_record]
+always_en:                 # 얼굴이 나오는 등급에는 언제나 붙는다. 등급으로 풀 수 없다
+  - "Every person on screen is clearly an adult"
+  - "The person does not resemble any celebrity, public figure or other identifiable real person"
+never:                     # 프로그램이 받지 않는 것. 정책 값으로 켤 수 없다
+  minors: true             # 미성년자로 보이는 인물
+  real_person_without_consent: true
+  named_public_figures: true
+character:                 # 인물 레퍼런스 (제품 레퍼런스 시트와 같은 자리, 같은 방식)
+  dir: assets/people       # assets/people/<인물 id>/reference/
+  manifest: reference_manifest.json
+  views: [front, three_quarter, smile]
+consent:                   # mode consented 에서만 본다
+  file: consent.json       # assets/people/<인물 id>/consent.json
+  required_fields: [person_name, signed_on, scope, expires_on, signed_file, signed_file_sha256, recorded_by]
+review:
+  always_human: true       # 사람이 나오는 장면은 채점 표시와 상관없이 사람이 본다 (타사 제품과 같은 규칙)
+  items_ko:
+    - ["인물 일치", "레퍼런스와 같은 사람으로 보이는가. 장면마다 얼굴, 머리, 옷이 같은가"]
+    - ["얼굴과 손", "눈, 이, 손가락이 무너지거나 프레임마다 바뀌지 않는가"]
+    - ["닮은 사람", "유명인이나 아는 실존 인물로 보이지 않는가"]
+    - ["나이", "성인으로 보이는가"]

@@ -1,0 +1,73 @@
+# p1_people.yaml — 1단계 "필터 확인"의 요청 다섯 개 (실험 P01, P02, P03, P05). P04(동의한 실존 인물)는 뒤로 미뤘다.
+# 실행: python scripts/p1_people_check.py <단계> [--run]      --run 이 없으면 요청만 보여 준다(비용 없음)
+# 인물은 가상의 성인이다. 실존 인물의 이름이나 "누구를 닮은"이라는 말을 적지 않는다.
+person:
+  id: mina
+  description_en: >-
+    A fictional Korean woman in her early thirties with shoulder-length straight black hair, a calm friendly face
+    and natural light makeup, wearing a plain ivory knit sweater.
+common:
+  style_en: "Vertical 9:16 video, 15 seconds, one continuous scene. Clean realistic lifestyle video, soft natural daylight, shallow depth of field, calm and minimal."
+  constraints_en:
+    - "Only one person on screen"
+    - "No added text overlays, captions or subtitles"
+    - "No background music"
+  duration_s: 15
+  resolution: "360p"            # 초안 해상도. 어림 $0.35
+image_file: experiments/records/P02/mina_front.jpg
+steps:
+  P01:
+    kind: video
+    asks_ko: "레퍼런스 없이 글로만 적은 가상의 성인이 나오는 장면을 만들어 주는가"
+    name: p01_text
+    scene_en: >-
+      Setting: A bright minimal bathroom by a window. Action: [0-5s] She stands at the counter and looks at a frosted
+      glass dropper bottle in her hand. [5-10s] She looks up at the camera and smiles gently. [10-15s] She holds the
+      bottle up next to her face. Camera: static medium close-up at eye level. Audio: quiet room tone.
+    speech: false
+  P02a:
+    kind: image
+    asks_ko: "가상 인물의 정면 이미지를 이미지 모델이 만들어 주는가 (P02, P03 의 입력)"
+    image_en: >-
+      Photorealistic portrait, vertical 9:16, medium close-up at eye level, plain bright bathroom background,
+      soft natural daylight. She looks at the camera with a gentle smile. No text, no logos.
+  P02:
+    kind: video
+    asks_ko: "가상 인물의 이미지를 첫 프레임으로 주면 통과하는가. 영상의 얼굴이 이미지와 같은 사람으로 보이는가"
+    name: p02_first_frame
+    first_frame: true
+    scene_en: >-
+      Start from the given image and keep the same person, face, hair and outfit. Action: [0-5s] She picks up a
+      frosted glass dropper bottle from the counter. [5-10s] She turns the bottle to show its label to the camera.
+      [10-15s] She smiles and nods. Camera: static. Audio: quiet room tone.
+    speech: false
+  P03a:
+    kind: video
+    asks_ko: "같은 이미지에서 시작한 다른 장면에서도 같은 사람으로 보이는가 (1/2)"
+    name: p03_scene_a
+    first_frame: true
+    scene_en: >-
+      Start from the given image and keep the same person, face, hair and outfit. Action: [0-5s] She puts two drops
+      from a dropper onto her palm. [5-10s] She presses her palms together. [10-15s] She gently pats her cheeks with
+      both hands. Camera: slow push-in. Audio: quiet room tone.
+    speech: false
+  P03b:
+    kind: video
+    asks_ko: "같은 이미지에서 시작한 다른 장면에서도 같은 사람으로 보이는가 (2/2). P02, P03a 와 나란히 본다"
+    name: p03_scene_b
+    first_frame: true
+    scene_en: >-
+      Start from the given image and keep the same person, face, hair and outfit. Action: [0-5s] She turns her head
+      slowly to the left, then to the right. [5-10s] She touches her cheek with her fingertips. [10-15s] She looks
+      back at the camera and smiles. Camera: static close-up. Audio: quiet room tone.
+    speech: false
+  P05:
+    kind: video
+    asks_ko: "화면의 인물이 한국어로 말할 때 입 모양과 소리가 맞는가"
+    name: p05_speaking
+    first_frame: true
+    scene_en: >-
+      Start from the given image and keep the same person, face, hair and outfit. Action: [0-15s] She looks at the
+      camera and says in Korean, calm and friendly: "안녕하세요. 오늘은 제가 매일 쓰는 세럼을 보여 드릴게요."
+      Her lips match the words. Camera: static medium close-up. Audio: her voice and quiet room tone.
+    speech: true

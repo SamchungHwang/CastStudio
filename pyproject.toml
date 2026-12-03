@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cast"
+version = "0.1.0"
+description = "CastStudio (Shorts-광고 스튜디오) — 인물이 나오는 Shorts와 광고 영상을 만드는 제작 라인. ShortsStudio(ASS)에서 갈라져 나왔다"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "google-genai",      # 버전은 고정하지 않는다. 실행한 버전을 api_run.json에 기록한다.
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+cast = "cast.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["cast*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

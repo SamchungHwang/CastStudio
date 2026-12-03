@@ -1,0 +1,40 @@
+# 시크릿 — 커밋 금지
+.env
+*.env.local
+client_secrets.json
+token.json
+service-account-*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# 생성 산출물(대용량). 실행 기록(json/csv/md)은 커밋한다.
+outputs/**/*.mp4
+outputs/**/*.wav
+outputs/**/*.png
+experiments/records/**/*.mp4
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 콘솔 설정 (PC마다 다르다)
+.cast_console.json
+
+# 내 프로젝트의 생성 산출물(대용량). 내용 파일과 실행 기록은 커밋한다.
+projects/*/outputs/**/*.mp4
+projects/*/outputs/**/*.wav
+projects/*/outputs/**/*.png
+
+# YouTube 업로드의 OAuth 파일 — 커밋 금지
+client_secret*.json
+.youtube_token.json
