@@ -1,6 +1,6 @@
 # registry.yaml — CastStudio 의 확인 실험 목록
 # status: todo | running | done | blocked | deferred
-# 실행 순서: docs/1단계_실행_순서.docx. 요청의 글: experiments/p1_people.yaml
+# 실행 순서: C:\Book2\Shorts광고스튜디오\1단계_실행_순서.docx (사본은 docs/). 요청의 글: experiments/p1_people.yaml
 # 결과는 experiments/records/<ID>/ 에 api_run.json, 결과 파일, result.md 로 남긴다.
 # 실험으로 확인된 값만 configs 와 문서에 사실로 쓴다.
 # ShortsStudio 의 실험(E00~E16)은 그쪽 저장소에 있다. 호출 형태, 길이, 단가는 그 결과를 그대로 쓴다.

@@ -9,7 +9,8 @@
 - ShortsStudio 와 다른 점: 얼굴에 관한 규칙이 고정값이 아니라 `configs/people_policy.yaml` 의 등급이다 (none · fictional · consented)
 - 지금 상태 (2026-12-03): 기초 작업만 했다. 배포 기본값은 `mode: none` 이고 이때 ShortsStudio 와 같은 프롬프트가 나온다.
   `fictional` 과 `consented` 는 프롬프트, 연장 요청, 채점 문항, 조립 검토 항목까지만 연결했다. **사람이 나오는 장면을 실제로 호출한 적은 없다.**
-- 계획: `docs/작업계획서_Shorts-광고_스튜디오.docx` · 다음 할 일: `docs/1단계_실행_순서.docx` (가상 인물 필터 확인)
+- 문서의 자리: `C:\Book2\Shorts광고스튜디오` (작업계획서, 단계별 실행 순서, 프로젝트 지침). `docs/` 에는 그 사본이 있다
+- 다음 할 일: `1단계_실행_순서.docx` (가상 인물 필터 확인)
 - 정한 것 (2026-12-03): 첫 인물은 가상 인물, 첫 광고의 자리는 YouTube, 저장소는 GitHub 비공개
 - 아래 본문의 “N장”은 ShortsStudio 의 책을 가리킨다. 견본(`examples/moalab_skincare/`)도 그 책의 것이다
 - 하지 않는 것: 동의 없는 실존 인물, 유명인을 닮은 인물, 미성년자로 보이는 인물. 정책 값으로 켤 수 없다
@@ -50,7 +51,7 @@ cast doctor                    :: 환경 점검. 빠진 것을 알려 준다
 pytest                        :: API 없이 도는 단위 테스트
 cast map --write               :: 여섯 단계 공정 지도와 명령의 상태 (비용 없음)
 cast stack                     :: 기술 스택과 확인 상태 (비용 없음)
-cast console                   :: 콘솔(화면)을 연다. ASS_console.bat 을 두 번 눌러도 된다
+cast console                   :: 콘솔(화면)을 연다. Cast_console.bat 을 두 번 눌러도 된다
 cast compile                   :: 세 장면을 프롬프트와 내레이션 대본으로 컴파일 (비용 없음)
 cast render --dry-run          :: 첫 호출의 요청 확인 (비용 없음)
 cast render --scene 1          :: 15초 초안 한 장면 (360p 추정 $0.34. 단가는 2차 자료)
@@ -98,12 +99,12 @@ cast console                콘솔이 그 프로젝트로 열린다
 - 글자 크기: [보기] → 글자 크게/작게/기본 크기, 또는 Ctrl + / Ctrl - / Ctrl 0. 기본은 12이고 고른 크기는 `.cast_console.json`에 남아 다음에도 그대로 열린다.
   실행하면 로그 첫머리에도 읽는 파일 목록이 찍힌다.
 - tkinter 가 들어 있는 Python 이 필요하다. `conda create` 로 만든 `cast` 환경에는 들어 있다.
-- `ASS_console.bat` 은 `cast` 환경을 켠 다음 콘솔을 실행한다.
+- `Cast_console.bat` 은 `cast` 환경을 켠 다음 콘솔을 실행한다.
 - 단계 “4. 장면 생성”에는 생성 모드(글만, 제품 레퍼런스), 본 생성(720p), 시안을 고르는 칸이 있다.
 
 ## 명령
 
-장을 마칠 때마다 명령이 늘어난다. 워크플로의 명령은 열하나이고 지금 일곱이 있다.
+워크플로의 명령은 열하나다. 모두 ShortsStudio 에서 그대로 가져왔다. 표의 “장”과 “상태”는 ShortsStudio 의 책과 그때의 기록이다.
 
 | 명령 | 하는 일 | 장 | 상태 |
 |---|---|---|---|
@@ -149,6 +150,7 @@ cast console                콘솔이 그 프로젝트로 열린다
 | `cast/production/omni_client.py`, `run_record.py`, `retry.py` | Interactions API 호출, 실행 기록, 재시도 | 2·4 |
 | `cast/production/gen_mode.py`, `consistency.py` | 생성 모드와 레퍼런스 배분, 일관성 점검표 | 7 |
 | `cast/production/quality.py` | 초안 채점과 판정 | 8 |
+| `cast/production/people.py` | 얼굴 등급에 따른 프롬프트 제약·연장 요청·채점 문항·조립 검토 항목, 조건 점검(`blockers`) | CastStudio 0단계 |
 | `cast/production/assembler.py` | 조립과 자막 파일 | 4·11 |
 | `cast/guards/cost_guard.py`, `cast/ledger.py` | 추정 비용, 실행 예산, 편 예산, 비용 장부 | 4·8 |
 | `cast/policy/policy_loader.py` | 정책 로더와 policy_hash | 1 |
@@ -158,11 +160,13 @@ cast console                콘솔이 그 프로젝트로 열린다
 | `configs/claims_lexicon.yaml`, `draft_policy.yaml` | 표현 가드 사전, 초안 만들기의 지시 | 6 |
 | `configs/reference_sheet.yaml`, `generation_modes.yaml` | 레퍼런스 시트의 방향, 생성 모드와 방향 배분 | 5·7 |
 | `configs/quality_policy.yaml`, `draft_variants.yaml` | 채점 항목과 판정 규칙, 시안 변주 | 8 |
+| `configs/people_policy.yaml` | 얼굴 등급(none · fictional · consented)과 값으로 켤 수 없는 것 | CastStudio 0단계 |
 | `configs/budget_policy.yaml`, `retry_policy.yaml`, `assemble_recipe.yaml` | 실행·편 예산, 단가 미확인 처리, 재시도, 조립 | 4·8 |
 | `examples/moalab_skincare/` | 견본(읽기 전용): 제품 바이블, 세 편의 소재 요약과 장면 사양 | 3·5·6·7 |
 | `projects/<이름>/` | 내 프로젝트. 입력과 산출물(`outputs/`) | 3~ |
-| `experiments/` | 검증 실험 목록과 기록 | 부록 A |
-| `tests/` | 모델을 부르지 않는 단위 시험 225개 | — |
+| `experiments/` | 확인 실험 목록(P01~P05)과 기록. 1단계의 요청은 `p1_people.yaml` | CastStudio 1단계 |
+| `scripts/p1_people_check.py` | 1단계의 요청을 하나씩 실행. `--run` 없이는 호출하지 않는다 | CastStudio 1단계 |
+| `tests/` | 모델을 부르지 않는 단위 시험 268개 | — |
 
 ## 완성 기준
 
@@ -171,7 +175,9 @@ cast console                콘솔이 그 프로젝트로 열린다
 | 1부 | 손으로 적은 소재에서 제품 설명 편 세 장면을 생성해 45초 초안 하나로 이어 붙인다. 실행 기록과 비용 장부가 남는다 |
 | 2부 | 글 한 편에서 소재 요약과 장면 초안이 나오고, 채점을 통과한 본 생성으로 세 형식의 완성본이 만들어진다. 타사 제품 장면은 승인 없이는 생성되지 않는다. 승인 뒤 비공개로 업로드된다 |
 
-## 지금 상태 (2026-11-28)
+## ShortsStudio 에서 가져온 상태 (2026-11-28 의 기록)
+
+아래는 갈라져 나오기 전 ShortsStudio 의 기록이다. CastStudio 의 지금 상태는 맨 위에 있다.
 
 - 실제 호출로 확인한 것: 720p 생성(4장), 레퍼런스 시트(5장), 소재 요약과 장면의 초안(6장), 360p 초안과 채점(8장).
 - 아직 호출하지 않은 것: 레퍼런스 모드의 생성(7장), 본 생성 `--final`(8장), 9~11장의 기능 전부.
@@ -189,7 +195,7 @@ cast console                콘솔이 그 프로젝트로 열린다
 - 제품 사실은 `product_bible` 에서만 가져오고, 구간마다 근거를 연결한다.
 - 타사 제품이 나오는 장면과 효능·비교 표현은 사람이 승인한다. 영상 공개도 사람이 승인한다.
 - 모델은 본 것을 적고 판정은 정책의 규칙으로 프로그램이 낸다. 통과는 공개 승인이 아니다.
-- “무인”, “완전 자동”이라고 하지 않는다. 예산 상한, 금지선, 사람 승인 지점 없이 도는 경로를 만들지 않는다.
+- “무인”, “완전 자동”, “자율”, “AI 에이전트”라고 하지 않는다. 예산 상한, 금지선, 사람 승인 지점 없이 도는 경로를 만들지 않는다.
 
 ## 이름에 대하여
 

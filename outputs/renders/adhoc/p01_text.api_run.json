@@ -1,0 +1,42 @@
+{
+  "run_id": "20261204-100915",
+  "purpose": "cast render adhoc prompt",
+  "episode": "adhoc",
+  "scene_id": null,
+  "created_at": "2026-12-04T01:09:15.654345+00:00",
+  "model": "gemini-omni-1.2-flash",
+  "sdk": "google-genai",
+  "sdk_version": "3.7.0",
+  "python_version": "3.13.18",
+  "request": {
+    "model": "gemini-omni-1.2-flash",
+    "input": "Vertical 9:16 video, 15 seconds, one continuous scene. Clean realistic lifestyle video, soft natural daylight, shallow depth of field, calm and minimal.\nPerson: A fictional Korean woman in her early thirties with shoulder-length straight black hair, a calm friendly face and natural light makeup, wearing a plain ivory knit sweater.\nSetting: A bright minimal bathroom by a window. Action: [0-5s] She stands at the counter and looks at a frosted glass dropper bottle in her hand. [5-10s] She looks up at the camera and smiles gently. [10-15s] She holds the bottle up next to her face. Camera: static medium close-up at eye level. Audio: quiet room tone.\nConstraints: Every person on screen is clearly an adult. The person does not resemble any celebrity, public figure or other identifiable real person. Only one person on screen. No added text overlays, captions or subtitles. No background music. No speech, narration or voice-over.",
+    "response_format": {
+      "type": "video",
+      "aspect_ratio": "9:16",
+      "resolution": "360p",
+      "duration": "15s"
+    }
+  },
+  "mode": "text",
+  "inputs": [],
+  "variant": null,
+  "approved_by": null,
+  "prompt_sha256": "3ace160dbd919439fefcfb708dcedc3464cce44caf43377f291eb90d3ceda6c6",
+  "policy_hashes": {
+    "production_spec": "00d566861a08",
+    "models": "07fd730c314e",
+    "budget_policy": "42383c1d99a8",
+    "generation_modes": "5e6bbe07a03f"
+  },
+  "interaction_id": "v1_ChczQklTYS1iVkJQU0wycm9QMUtPNHVRVRIXM0JJU2EtYlZCUFNMMnJvUDFLTzR1UVU",
+  "output_path": "C:\\AI\\CastStudio\\outputs\\renders\\adhoc\\p01_text.mp4",
+  "elapsed_s": 34.22,
+  "estimated_cost_usd": 0.345,
+  "billed_cost_usd": null,
+  "status": "ok",
+  "attempts": 1,
+  "attempt_errors": [],
+  "error": null,
+  "notes": "api_version=v1beta"
+}

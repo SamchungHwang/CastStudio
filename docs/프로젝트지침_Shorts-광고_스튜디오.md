@@ -10,7 +10,7 @@ ShortsStudio(ASS, 『Gemini Omni로 구축하는 Shorts 제작 스튜디오』�
 - 코드: `C:\AI\CastStudio` (패키지·명령·conda 환경 `cast`, Python 3.13, google-genai, FFmpeg)
 - 저장소: https://github.com/SamchungHwang/CastStudio (비공개 예정)
 - 원본: `C:\AI\ShortsStudio` (책의 코드. 인물과 광고에 관한 변경은 넣지 않는다)
-- 문서: `C:\AI\CastStudio\docs` (작업계획서, 단계별 실행 순서)
+- 문서: `C:\Book2\Shorts광고스튜디오` (작업계획서, 단계별 실행 순서, 이 지침)
 
 ## 정한 것
 - 첫 인물은 가상 인물이다. 동의한 실존 인물은 뒤로 미룬다.

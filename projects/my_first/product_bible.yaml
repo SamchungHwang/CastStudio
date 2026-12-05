@@ -1,0 +1,3 @@
+# product_bible.yaml — 이 프로젝트의 제품 바이블. 콘솔의 [입력] → 제품 등록이 고친다.
+version: '0.1'
+products: {}
